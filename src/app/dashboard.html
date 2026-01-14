@@ -1,0 +1,55 @@
+<div class="dashboard-container">
+  <!-- Tarjetas de Métricas -->
+  <div class="metrics-grid">
+    <div class="metric-card">
+      <h3>Saldo Total</h3>
+      <p>{{ totalBalance() | currency }}</p>
+    </div>
+    <div class="metric-card">
+      <h3>Deuda Total</h3>
+      <p>{{ totalLoanAmount() | currency }}</p>
+    </div>
+    <div class="metric-card">
+      <h3>Cuentas Activas</h3>
+      <p>{{ totalAccounts() }}</p>
+    </div>
+    <div class="metric-card">
+      <h3>Préstamos Activos</h3>
+      <p>{{ totalLoans() }}</p>
+    </div>
+  </div>
+
+  <!-- Sección de Gráficos -->
+  <div class="charts-section">
+    <h2>Visualización Financiera</h2>
+    <div class="charts-grid">
+      <!-- Gráfico de Anillo: Balance vs Deuda -->
+      <div class="chart-card">
+        <h4>Balance vs. Deuda</h4>
+          @if (totalBalance() > 0 || totalLoanAmount() > 0) {
+            <canvas baseChart 
+                    [data]="doughnutChartData()" 
+                    [type]="'doughnut'" 
+                    [options]="doughnutChartOptions">
+            </canvas>
+          } @else {
+            <p class="empty-chart">No hay datos para mostrar el balance.</p>
+          }
+      </div>
+
+      <!-- Gráfico de Barras: Saldos por Cuenta -->
+      <div class="chart-card">
+        <h4>Saldos por Cuenta</h4>
+        @if (totalAccounts() > 0) {
+            <canvas baseChart 
+                [data]="barChartData()" 
+                [type]="'bar'" 
+                [options]="barChartOptions">
+            </canvas>
+        } @else {
+            <p class="empty-chart">No hay cuentas para mostrar.</p>
+        }
+      </div>
+    </div>
+  </div>
+</div>

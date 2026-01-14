@@ -1,0 +1,103 @@
+.dashboard-container {
+    padding: 2rem;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.metric-card {
+    background-color: #3a3a3a;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #4a4a4a;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.metric-card:nth-child(1) { animation: slideInUp 0.5s ease-out 0.1s backwards; }
+.metric-card:nth-child(2) { animation: slideInUp 0.5s ease-out 0.2s backwards; }
+.metric-card:nth-child(3) { animation: slideInUp 0.5s ease-out 0.3s backwards; }
+.metric-card:nth-child(4) { animation: slideInUp 0.5s ease-out 0.4s backwards; }
+
+
+.metric-card h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    color: #c3a168;
+}
+
+.metric-card p {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #f0f0f0;
+}
+
+/* Sección de Gráficos */
+.charts-section h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    color: #f0f0f0;
+    margin-bottom: 2rem;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+.chart-card {
+    background-color: #3a3a3a;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    border: 1px solid #4a4a4a;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    height: 400px; /* Altura fija para consistencia */
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.6s ease-in-out 0.5s backwards;
+}
+
+.chart-card h4 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-size: 1.2rem;
+    color: #c3a168;
+}
+
+.empty-chart {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: #a0a0a0;
+    font-style: italic;
+}
+
+canvas {
+    max-height: 100%;
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

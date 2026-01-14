@@ -1,0 +1,88 @@
+<div class="grid-container">
+  <!-- Formulario para Añadir Cuenta -->
+  <div class="form-container">
+    <h2>Crear Nueva Cuenta</h2>
+    <form [formGroup]="accountForm" (ngSubmit)="addAccount()">
+
+      <!-- Titular de la Cuenta -->
+      <div class="form-field">
+        <label for="accountHolder">Nombre del Titular</label>
+        <input id="accountHolder" formControlName="accountHolder" type="text"
+               [class.invalid]="accountForm.controls.accountHolder.invalid && accountForm.controls.accountHolder.touched">
+        @if (accountForm.controls.accountHolder.invalid && accountForm.controls.accountHolder.touched) {
+          <div class="error-message">El nombre del titular es obligatorio.</div>
+        }
+      </div>
+
+      <!-- Saldo Inicial -->
+      <div class="form-field">
+        <label for="initialBalance">Saldo Inicial</label>
+        <input id="initialBalance" formControlName="initialBalance" type="number"
+               [class.invalid]="accountForm.controls.initialBalance.invalid && accountForm.controls.initialBalance.touched">
+        @if (accountForm.controls.initialBalance.touched && accountForm.controls.initialBalance.hasError('required')) {
+          <div class="error-message">El saldo inicial es obligatorio.</div>
+        }
+        @if (accountForm.controls.initialBalance.touched && accountForm.controls.initialBalance.hasError('min')) {
+          <div class="error-message">El saldo no puede ser negativo.</div>
+        }
+      </div>
+
+      <button type="submit" [disabled]="accountForm.invalid">Crear Cuenta</button>
+    </form>
+  </div>
+
+  <!-- Lista de Cuentas -->
+  <div class="list-container">
+    <h2>Cuentas Existentes</h2>
+    <div class="accounts-list">
+        @for (account of accounts(); track account.accountNumber) {
+            <div class="account-item" [class.selected]="selectedAccount() === account.accountNumber">
+                <div class="account-header" (click)="selectAccount(account.accountNumber)">
+                    <div>
+                        <p class="account-holder">{{ account.accountHolder }}</p>
+                        <p class="account-number">{{ account.accountNumber }}</p>
+                    </div>
+                    <p class="account-balance">{{ account.balance | currency }}</p>
+                </div>
+
+                <!-- Panel de Transacciones (se muestra si la cuenta está seleccionada) -->
+                @if (selectedAccount() === account.accountNumber) {
+                    <div class="transaction-panel">
+                        <form [formGroup]="transactionForm" class="transaction-form">
+                            <div class="form-field">
+                                <label for="amount">Monto de la Transacción</label>
+                                <input id="amount" formControlName="amount" type="number"
+                                    [class.invalid]="transactionForm.controls.amount.invalid && transactionForm.controls.amount.touched">
+                                @if (transactionForm.controls.amount.touched && transactionForm.controls.amount.hasError('min')) {
+                                    <div class="error-message">El monto debe ser positivo.</div>
+                                }
+                            </div>
+                            <div class="transaction-buttons">
+                                <button type="button" (click)="handleTransaction('deposit')" [disabled]="transactionForm.invalid">Depositar</button>
+                                <button type="button" (click)="handleTransaction('withdrawal')" [disabled]="transactionForm.invalid">Retirar</button>
+                            </div>
+                        </form>
+                        <!-- Historial de Transacciones -->
+                        <div class="transactions-history">
+                            <h4>Historial</h4>
+                            <ul>
+                                @for (tx of account.transactions; track tx.id) {
+                                    <li [class.deposit]="tx.type === 'deposit'" [class.withdrawal]="tx.type === 'withdrawal'">
+                                        <span>{{ tx.date | date: 'short' }}</span>
+                                        <span class="tx-type">{{ tx.type }}</span>
+                                        <span class="tx-amount">{{ tx.amount | currency }}</span>
+                                    </li>
+                                } @empty {
+                                    <li>No hay transacciones todavía.</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                }
+            </div>
+        } @empty {
+            <p class="empty-message">No hay cuentas. Crea una para empezar.</p>
+        }
+    </div>
+  </div>
+</div>

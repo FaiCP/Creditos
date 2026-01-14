@@ -1,0 +1,94 @@
+/* Estilos para el contenedor principal de préstamos */
+.loan-container {
+  padding: 2rem;
+  background: #3c3c3c;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  color: #f0f0f0;
+  margin-top: 1.5rem; /* Espacio superior */
+}
+
+h2 {
+  font-size: 1.6rem;
+  color: #c3a168; /* Dorado */
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+/* Formulario de solicitud de préstamo */
+.loan-form-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-field label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  padding: 0.8rem;
+  border: 2px solid #555;
+  background: #2a2a2a;
+  border-radius: 6px;
+  color: #f0f0f0;
+  font-size: 1rem;
+}
+
+button[type="submit"] {
+  padding: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #c3a168; /* Dorado */
+  color: #1a1a1a;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: #d4b37e; /* Dorado más claro */
+}
+
+/* Lista de préstamos */
+.loan-list-section {
+  margin-top: 2.5rem;
+}
+
+.loans-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.loan-item {
+  background: #2c2c2c;
+  padding: 1rem;
+  border-radius: 8px;
+  border-left: 5px solid #c3a168;
+}
+
+.loan-details p {
+  margin: 0.3rem 0;
+  color: #ccc;
+}
+
+.loan-details p strong {
+  color: #e0e0e0;
+}
+
+.empty-message {
+  text-align: center;
+  color: #888;
+  padding: 1rem;
+}

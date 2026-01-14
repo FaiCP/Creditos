@@ -1,0 +1,55 @@
+<div class="loan-container">
+  <!-- Formulario para Solicitar Préstamo -->
+  <div class="loan-form-section">
+    <h2>Solicitar Nuevo Préstamo</h2>
+    <form [formGroup]="loanForm" (ngSubmit)="addLoan()">
+      <div class="form-field">
+        <label for="amount">Monto del Préstamo</label>
+        <input id="amount" type="number" formControlName="amount" placeholder="Ej: 5000">
+      </div>
+
+      <div class="form-field">
+        <label for="interestRate">Tasa de Interés (%)</label>
+        <input id="interestRate" type="number" formControlName="interestRate" placeholder="Ej: 5">
+      </div>
+
+      <div class="form-field">
+        <label for="term">Plazo (meses)</label>
+        <input id="term" type="number" formControlName="term" placeholder="Ej: 24">
+      </div>
+
+      <div class="form-field">
+        <label for="targetAccount">Depositar en Cuenta</label>
+        <select id="targetAccount" formControlName="targetAccount">
+          <option value="" disabled>Selecciona una cuenta</option>
+          @for (account of accounts(); track account.accountNumber) {
+            <option [value]="account.accountNumber">
+              {{ account.accountHolder }} - {{ account.accountNumber }}
+            </option>
+          }
+        </select>
+      </div>
+
+      <button type="submit" [disabled]="loanForm.invalid">Solicitar Préstamo</button>
+    </form>
+  </div>
+
+  <!-- Lista de Préstamos -->
+  <div class="loan-list-section">
+    <h2>Préstamos Activos</h2>
+    <div class="loans-list">
+      @for (loan of loans(); track loan.id) {
+        <div class="loan-item">
+          <div class="loan-details">
+            <p><strong>Cliente:</strong> {{ loan.clientName }}</p>
+            <p><strong>Monto:</strong> {{ loan.amount | currency }}</p>
+            <p><strong>Interés:</strong> {{ loan.interestRate }}%</p>
+            <p><strong>Plazo:</strong> {{ loan.term }} meses</p>
+          </div>
+        </div>
+      } @empty {
+        <p class="empty-message">No hay préstamos activos.</p>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,222 @@
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem;
+}
+
+@media (min-width: 992px) {
+    .grid-container {
+        grid-template-columns: 400px 1fr;
+    }
+}
+
+.form-container, .list-container {
+    background: #2c2c2c;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2), 0 6px 6px rgba(0,0,0,0.23);
+}
+
+h2 {
+    color: #c3a168;
+    margin-bottom: 1.5rem;
+    font-size: 1.75rem;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    color: #a0a0a0;
+}
+
+input, select {
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 2px solid #555;
+    background: #333;
+    color: #f0f0f0;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #c3a168;
+    box-shadow: 0 0 0 3px rgba(195, 161, 104, 0.3);
+}
+
+/* --- Validation Styles --- */
+input.invalid {
+    border-color: #e57373;
+}
+
+input.invalid:focus {
+    box-shadow: 0 0 0 3px rgba(229, 115, 115, 0.3);
+}
+
+.error-message {
+    color: #e57373;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+
+/* --- End Validation Styles --- */
+
+button {
+    padding: 1rem;
+    border-radius: 8px;
+    border: none;
+    background-color: #c3a168;
+    color: #1a1a1a;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background-color: #d4b88a;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    background-color: #555;
+    color: #888;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.accounts-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.account-item {
+    background: #333;
+    border-radius: 8px;
+    transition: box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+/* --- New Item Animation --- */
+.account-item.new-item {
+  animation: slideAndFadeIn 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes slideAndFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+/* --- End New Item Animation --- */
+
+.account-item.selected {
+    box-shadow: 0 0 0 3px #c3a168;
+}
+
+.account-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    cursor: pointer;
+}
+
+.account-holder {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.account-number {
+    font-size: 0.8rem;
+    color: #a0a0a0;
+}
+
+.account-balance {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4caf50;
+}
+
+.transaction-panel {
+    padding: 1.5rem;
+    background: #252525;
+    border-top: 1px solid #444;
+    animation: slideDown 0.4s ease-in-out;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.transaction-form {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.transaction-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.transaction-buttons button {
+    flex: 1;
+}
+
+.transactions-history h4 {
+    color: #c3a168;
+    margin-bottom: 1rem;
+}
+
+.transactions-history ul {
+    list-style: none;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.transactions-history li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem;
+    border-bottom: 1px solid #444;
+}
+
+.transactions-history li:last-child {
+    border-bottom: none;
+}
+
+.tx-type.deposit, .tx-amount.deposit { color: #81c784; } /* Verde claro */
+.tx-type.withdrawal, .tx-amount.withdrawal { color: #e57373; } /* Rojo claro */
+
+.empty-message {
+    text-align: center;
+    color: #a0a0a0;
+    padding: 2rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

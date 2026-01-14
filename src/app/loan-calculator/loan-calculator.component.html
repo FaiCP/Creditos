@@ -1,0 +1,37 @@
+<div class="calculator-container">
+  <div class="input-group">
+    <label for="loanAmount">Monto del Préstamo ($)</label>
+    <input id="loanAmount" type="number" [value]="loanAmount()" (input)="onAmountChange($event.target.valueAsNumber)" min="0" />
+    @if (formSubmitted() && !isLoanAmountValid()) {
+      <div class="error-message">El monto del préstamo debe ser mayor que cero.</div>
+    }
+  </div>
+
+  <div class="input-group">
+    <label for="interestRate">Tasa de Interés (%)</label>
+    <input id="interestRate" type="number" [value]="interestRate()" (input)="onRateChange($event.target.valueAsNumber)" min="0" />
+    @if (formSubmitted() && !isInterestRateValid()) {
+      <div class="error-message">La tasa de interés debe ser mayor que cero.</div>
+    }
+  </div>
+
+  <div class="input-group">
+    <label for="loanTerm">Plazo del Préstamo (años)</label>
+    <input id="loanTerm" type="number" [value]="loanTerm()" (input)="onTermChange($event.target.valueAsNumber)" min="0" />
+    @if (formSubmitted() && !isLoanTermValid()) {
+      <div class="error-message">El plazo del préstamo debe ser mayor que cero.</div>
+    }
+  </div>
+
+  <div class="button-group">
+    <button (click)="calculate()" [disabled]="!isFormValid()">Calcular</button>
+    <button (click)="reset()">Borrar</button>
+  </div>
+
+  @if (formSubmitted() && isFormValid()) {
+    <div class="result">
+      <h2>Pago Mensual</h2>
+      <p>${{ monthlyPayment() }}</p>
+    </div>
+  }
+</div>
